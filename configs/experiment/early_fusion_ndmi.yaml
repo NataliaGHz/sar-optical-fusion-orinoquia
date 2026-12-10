@@ -1,0 +1,9 @@
+# @package _global_
+# ADAPTADO (Entrega 2): igual que early_fusion, con NDMI como banda adicional
+
+defaults:
+  - override /model: unet_early_fusion_ndmi
+
+experiment:
+  name: early_fusion_ndmi
+  description: "Fusion 1 + NDMI: S1+S2+NDMI concatenados en la entrada (13 canales)"

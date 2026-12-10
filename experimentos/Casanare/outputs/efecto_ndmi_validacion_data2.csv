@@ -1,0 +1,5 @@
+Modelo,Δ OA (%),Δ mCA (%),Δ mIoU (%),Δ IoU Humedales,Δ IoU Sabanas,Δ IoU Pastizales
+Solo Sentinel-2,2.53,1.72,5.56,2.36,0.65,1.16
+Fusión temprana,-1.04,6.78,2.42,-0.26,-0.2,-1.63
+Fusión intermedia,-0.23,-0.45,1.91,-0.55,-1.41,-0.77
+Fusión tardía,0.58,-8.56,-3.69,1.5,-0.31,0.81

@@ -1,0 +1,32 @@
+{
+  "checkpoint": "checkpoints\\late_fusion\\best.pt",
+  "n_test_patches": 490,
+  "test_pixel_accuracy": 0.6994140625,
+  "test_mean_class_accuracy": 0.7029715938616714,
+  "test_mean_iou": 0.4823437474978576,
+  "test_per_class_accuracy": {
+    "Bosque": 0.8991913590849187,
+    "Sabanas": 0.1791537510298865,
+    "Pastizales": 0.58830528420097,
+    "Humedales": 0.8800879542549188,
+    "Cultivos": 0.6426979439208323,
+    "Urbano": 0.9520035443536478,
+    "Suelo desnudo": 0.5491943359375,
+    "Agua": 0.9331385781106981
+  },
+  "test_per_class_iou": {
+    "Bosque": 0.6907571543273644,
+    "Sabanas": 0.10679533418321732,
+    "Pastizales": 0.47905981454730057,
+    "Humedales": 0.6831294053786765,
+    "Cultivos": 0.587117921632672,
+    "Urbano": 0.5436426503246845,
+    "Suelo desnudo": 0.25435035786569576,
+    "Agua": 0.5138973417232492
+  },
+  "train_val_mca": 0.7479413053865841,
+  "train_best_epoch": 27,
+  "architecture": "dual_encoder_unet",
+  "modality": "fusion",
+  "fusion_type": "late"
+}

@@ -1,0 +1,9 @@
+# @package _global_
+# ADAPTADO (Entrega 2): fusión intermedia sin NDMI
+
+defaults:
+  - override /model: unet_intermediate_fusion
+
+experiment:
+  name: intermediate_fusion
+  description: "Fusion intermedia: encoders S1 y S2 separados hasta 1/8, etapas profundas compartidas"

@@ -1,0 +1,10 @@
+# Hiperparámetros oficiales verificados en Weights & Biases
+num_epochs: 30
+learning_rate: 0.001
+weight_decay: 0.0001
+loss: weighted_ce
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001

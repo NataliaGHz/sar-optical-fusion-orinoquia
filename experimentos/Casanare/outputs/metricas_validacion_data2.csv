@@ -1,0 +1,10 @@
+Modelo,NDMI,Mejor época,OA (%),mCA (%),mIoU (%)
+Solo Sentinel-1,No,28,66.66,64.0,38.9
+Solo Sentinel-2,No,19,77.47,65.71,42.72
+Solo Sentinel-2,Sí,30,80.0,67.43,48.28
+Fusión temprana,No,26,78.33,68.38,46.88
+Fusión temprana,Sí,27,77.29,75.16,49.3
+Fusión intermedia,No,27,78.28,75.18,47.44
+Fusión intermedia,Sí,28,78.05,74.73,49.35
+Fusión tardía,No,27,77.97,74.79,48.5
+Fusión tardía,Sí,26,78.55,66.23,44.81

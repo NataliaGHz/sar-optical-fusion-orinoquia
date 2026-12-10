@@ -1,0 +1,44 @@
+{
+  "shrubland_rich": {
+    "patch_id": "p162",
+    "rationale": "Parche con mayor fracci\u00f3n de Cultivos",
+    "class_fractions": {
+      "Bosque": 0.0,
+      "Sabanas": 0.0,
+      "Pastizales": 0.0,
+      "Humedales": 0.0,
+      "Cultivos": 1.0,
+      "Urbano": 0.0,
+      "Suelo desnudo": 0.0,
+      "Agua": 0.0
+    }
+  },
+  "wetlands_heavy": {
+    "patch_id": "p346",
+    "rationale": "Parche con mayor fracci\u00f3n de Humedales",
+    "class_fractions": {
+      "Bosque": 0.0,
+      "Sabanas": 9.1552734375e-05,
+      "Pastizales": 0.0020294189453125,
+      "Humedales": 0.9978790283203125,
+      "Cultivos": 0.0,
+      "Urbano": 0.0,
+      "Suelo desnudo": 0.0,
+      "Agua": 0.0
+    }
+  },
+  "sabanas_rich": {
+    "patch_id": "p483",
+    "rationale": "Parche con mayor fracci\u00f3n de Sabanas",
+    "class_fractions": {
+      "Bosque": 0.0082244873046875,
+      "Sabanas": 0.7511444091796875,
+      "Pastizales": 0.195831298828125,
+      "Humedales": 0.025909423828125,
+      "Cultivos": 0.0,
+      "Urbano": 0.0,
+      "Suelo desnudo": 0.0,
+      "Agua": 0.018890380859375
+    }
+  }
+}

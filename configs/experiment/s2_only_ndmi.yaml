@@ -1,0 +1,9 @@
+# @package _global_
+# ADAPTADO (Entrega 2): igual que s2_only, con NDMI como banda adicional
+
+defaults:
+  - override /model: unet_s2_ndmi
+
+experiment:
+  name: s2_only_ndmi
+  description: "S2 only + NDMI (10 bandas + NDMI = 11 canales)"

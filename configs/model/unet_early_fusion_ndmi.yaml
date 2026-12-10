@@ -1,0 +1,9 @@
+# ADAPTADO (Entrega 2): fusión temprana S1 (2) + S2 (10) + NDMI (1) = 13 canales
+name: unet_early_fusion_ndmi
+architecture: unet
+encoder_name: resnet18
+encoder_weights: imagenet
+in_channels: 13
+modality: fusion
+model_input_keys: ["s1", "s2"]
+add_ndmi: true

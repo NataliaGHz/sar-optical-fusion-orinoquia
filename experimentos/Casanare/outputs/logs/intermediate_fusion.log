@@ -1,0 +1,748 @@
+======================================================================
+Resolved config:
+project_name: sar-optical-fusion-dfc2020
+seed: 42
+device: cuda
+dataset:
+  name: dfc2020
+  data_root: data_2/raw/ROIs0000_validation
+  split_path: src/sar_optical_fusion/data/splits.json
+  test_data_root: data_2/raw/ROIs0000_test
+  split_name: validation
+  augmentation: d4
+  batch_size: 16
+  num_workers: 2
+  pin_memory: true
+model:
+  name: unet_intermediate_fusion
+  architecture: intermediate_fusion_unet
+  encoder_name: resnet18
+  encoder_weights: imagenet
+  in_channels_a: 2
+  in_channels_b: 10
+  modality: fusion
+  model_input_keys:
+  - s1
+  - s2
+  fusion_type: intermediate
+training:
+  num_epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: weighted_ce
+  optimizer:
+    name: adamw
+    lr: 0.001
+    weight_decay: 0.0001
+experiment:
+  name: intermediate_fusion
+  description: 'Fusion intermedia: encoders S1 y S2 separados hasta 1/8, etapas profundas
+    compartidas'
+
+======================================================================
+Train patches: 222    Val patches: 55
+Model: unet_intermediate_fusion  (36.07M params, 36.07M trainable)
+
+Epoch 1 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 1 train:   0%|          | 0/13 [00:33<?, ?it/s, loss=2.1111]
+Epoch 1 train:   8%|7         | 1/13 [00:33<06:36, 33.07s/it, loss=2.1111]
+Epoch 1 train:  15%|#5        | 2/13 [00:33<02:30, 13.72s/it, loss=2.1111]
+Epoch 1 train:  23%|##3       | 3/13 [00:33<01:15,  7.53s/it, loss=2.1111]
+Epoch 1 train:  31%|###       | 4/13 [00:33<00:41,  4.61s/it, loss=2.1111]
+Epoch 1 train:  38%|###8      | 5/13 [00:33<00:24,  3.07s/it, loss=2.1111]
+Epoch 1 train:  46%|####6     | 6/13 [00:34<00:16,  2.34s/it, loss=2.1111]
+Epoch 1 train:  54%|#####3    | 7/13 [00:35<00:10,  1.71s/it, loss=2.1111]
+Epoch 1 train:  62%|######1   | 8/13 [00:35<00:06,  1.39s/it, loss=2.1111]
+Epoch 1 train:  69%|######9   | 9/13 [00:36<00:04,  1.09s/it, loss=2.1111]
+Epoch 1 train:  77%|#######6  | 10/13 [00:37<00:02,  1.05it/s, loss=2.1111]
+Epoch 1 train:  85%|########4 | 11/13 [00:37<00:01,  1.16it/s, loss=2.1111]
+Epoch 1 train:  92%|#########2| 12/13 [00:38<00:00,  1.12it/s, loss=2.1111]
+Epoch 1 train: 100%|##########| 13/13 [00:39<00:00,  1.28it/s, loss=2.1111]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:13<00:39, 13.21s/it]
+Validating:  75%|#######5  | 3/4 [00:13<00:03,  3.51s/it]
+                                                         
+Epoch   1/30 | train_loss=1.6794 | val_loss=1.6408 | val_PA=0.5321 | val_mCA=0.2757 | val_mIoU=0.1482 | lr=9.97e-04 | elapsed=53s
+
+Epoch 2 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 2 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=1.2507]
+Epoch 2 train:   8%|7         | 1/13 [00:01<00:13,  1.12s/it, loss=1.2507]
+Epoch 2 train:  15%|#5        | 2/13 [00:01<00:06,  1.74it/s, loss=1.2507]
+Epoch 2 train:  23%|##3       | 3/13 [00:02<00:07,  1.42it/s, loss=1.2507]
+Epoch 2 train:  31%|###       | 4/13 [00:02<00:04,  2.06it/s, loss=1.2507]
+Epoch 2 train:  38%|###8      | 5/13 [00:02<00:04,  1.81it/s, loss=1.2507]
+Epoch 2 train:  46%|####6     | 6/13 [00:03<00:02,  2.41it/s, loss=1.2507]
+Epoch 2 train:  54%|#####3    | 7/13 [00:04<00:03,  1.57it/s, loss=1.2507]
+Epoch 2 train:  62%|######1   | 8/13 [00:04<00:02,  1.98it/s, loss=1.2507]
+Epoch 2 train:  69%|######9   | 9/13 [00:05<00:02,  1.69it/s, loss=1.2507]
+Epoch 2 train:  77%|#######6  | 10/13 [00:05<00:01,  2.19it/s, loss=1.2507]
+Epoch 2 train:  85%|########4 | 11/13 [00:06<00:01,  1.69it/s, loss=1.2507]
+Epoch 2 train:  92%|#########2| 12/13 [00:06<00:00,  2.19it/s, loss=1.2507]
+Epoch 2 train: 100%|##########| 13/13 [00:07<00:00,  1.84it/s, loss=1.2507]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.08s/it]
+Validating:  50%|#####     | 2/4 [00:01<00:01,  1.89it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.83it/s]
+                                                         
+Epoch   2/30 | train_loss=1.2491 | val_loss=1.6114 | val_PA=0.5399 | val_mCA=0.3223 | val_mIoU=0.1712 | lr=9.89e-04 | elapsed=62s
+
+Epoch 3 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 3 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=1.1219]
+Epoch 3 train:   8%|7         | 1/13 [00:01<00:13,  1.15s/it, loss=1.1219]
+Epoch 3 train:  15%|#5        | 2/13 [00:01<00:06,  1.76it/s, loss=1.1219]
+Epoch 3 train:  23%|##3       | 3/13 [00:02<00:06,  1.58it/s, loss=1.1219]
+Epoch 3 train:  31%|###       | 4/13 [00:02<00:03,  2.26it/s, loss=1.1219]
+Epoch 3 train:  38%|###8      | 5/13 [00:02<00:04,  1.80it/s, loss=1.1219]
+Epoch 3 train:  46%|####6     | 6/13 [00:03<00:02,  2.39it/s, loss=1.1219]
+Epoch 3 train:  54%|#####3    | 7/13 [00:03<00:02,  2.03it/s, loss=1.1219]
+Epoch 3 train:  62%|######1   | 8/13 [00:03<00:01,  2.61it/s, loss=1.1219]
+Epoch 3 train:  69%|######9   | 9/13 [00:04<00:02,  1.79it/s, loss=1.1219]
+Epoch 3 train:  77%|#######6  | 10/13 [00:04<00:01,  2.32it/s, loss=1.1219]
+Epoch 3 train:  85%|########4 | 11/13 [00:05<00:01,  1.95it/s, loss=1.1219]
+Epoch 3 train:  92%|#########2| 12/13 [00:05<00:00,  2.48it/s, loss=1.1219]
+Epoch 3 train: 100%|##########| 13/13 [00:06<00:00,  2.11it/s, loss=1.1219]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.02it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.10it/s]
+                                                         
+Epoch   3/30 | train_loss=1.0971 | val_loss=1.8480 | val_PA=0.5382 | val_mCA=0.3592 | val_mIoU=0.1779 | lr=9.76e-04 | elapsed=71s
+
+Epoch 4 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 4 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.9649]
+Epoch 4 train:   8%|7         | 1/13 [00:01<00:12,  1.06s/it, loss=0.9649]
+Epoch 4 train:  15%|#5        | 2/13 [00:01<00:05,  1.86it/s, loss=0.9649]
+Epoch 4 train:  23%|##3       | 3/13 [00:02<00:08,  1.24it/s, loss=0.9649]
+Epoch 4 train:  31%|###       | 4/13 [00:02<00:05,  1.77it/s, loss=0.9649]
+Epoch 4 train:  38%|###8      | 5/13 [00:02<00:04,  2.00it/s, loss=0.9649]
+Epoch 4 train:  46%|####6     | 6/13 [00:03<00:02,  2.62it/s, loss=0.9649]
+Epoch 4 train:  54%|#####3    | 7/13 [00:04<00:04,  1.48it/s, loss=0.9649]
+Epoch 4 train:  62%|######1   | 8/13 [00:04<00:02,  1.97it/s, loss=0.9649]
+Epoch 4 train:  69%|######9   | 9/13 [00:04<00:01,  2.05it/s, loss=0.9649]
+Epoch 4 train:  77%|#######6  | 10/13 [00:06<00:02,  1.35it/s, loss=0.9649]
+Epoch 4 train:  85%|########4 | 11/13 [00:06<00:01,  1.73it/s, loss=0.9649]
+Epoch 4 train:  92%|#########2| 12/13 [00:06<00:00,  2.23it/s, loss=0.9649]
+Epoch 4 train: 100%|##########| 13/13 [00:06<00:00,  2.79it/s, loss=0.9649]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.16s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.91it/s]
+                                                         
+Epoch   4/30 | train_loss=0.9974 | val_loss=0.9765 | val_PA=0.7468 | val_mCA=0.5181 | val_mIoU=0.3061 | lr=9.57e-04 | elapsed=80s
+
+Epoch 5 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 5 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=1.2120]
+Epoch 5 train:   8%|7         | 1/13 [00:01<00:12,  1.02s/it, loss=1.2120]
+Epoch 5 train:  15%|#5        | 2/13 [00:01<00:09,  1.20it/s, loss=1.2120]
+Epoch 5 train:  23%|##3       | 3/13 [00:01<00:05,  1.79it/s, loss=1.2120]
+Epoch 5 train:  31%|###       | 4/13 [00:02<00:03,  2.45it/s, loss=1.2120]
+Epoch 5 train:  38%|###8      | 5/13 [00:02<00:04,  1.85it/s, loss=1.2120]
+Epoch 5 train:  46%|####6     | 6/13 [00:03<00:02,  2.46it/s, loss=1.2120]
+Epoch 5 train:  54%|#####3    | 7/13 [00:03<00:02,  2.00it/s, loss=1.2120]
+Epoch 5 train:  62%|######1   | 8/13 [00:03<00:01,  2.58it/s, loss=1.2120]
+Epoch 5 train:  69%|######9   | 9/13 [00:04<00:01,  2.02it/s, loss=1.2120]
+Epoch 5 train:  77%|#######6  | 10/13 [00:04<00:01,  2.57it/s, loss=1.2120]
+Epoch 5 train:  85%|########4 | 11/13 [00:05<00:00,  2.12it/s, loss=1.2120]
+Epoch 5 train:  92%|#########2| 12/13 [00:05<00:00,  2.68it/s, loss=1.2120]
+Epoch 5 train: 100%|##########| 13/13 [00:06<00:00,  2.25it/s, loss=1.2120]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.15it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.06it/s]
+                                                         
+Epoch   5/30 | train_loss=0.9081 | val_loss=0.7960 | val_PA=0.7399 | val_mCA=0.5927 | val_mIoU=0.4108 | lr=9.33e-04 | elapsed=88s
+
+Epoch 6 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 6 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.8405]
+Epoch 6 train:   8%|7         | 1/13 [00:01<00:14,  1.24s/it, loss=0.8405]
+Epoch 6 train:  15%|#5        | 2/13 [00:01<00:06,  1.63it/s, loss=0.8405]
+Epoch 6 train:  23%|##3       | 3/13 [00:01<00:05,  1.79it/s, loss=0.8405]
+Epoch 6 train:  31%|###       | 4/13 [00:02<00:03,  2.49it/s, loss=0.8405]
+Epoch 6 train:  38%|###8      | 5/13 [00:02<00:04,  1.86it/s, loss=0.8405]
+Epoch 6 train:  46%|####6     | 6/13 [00:02<00:02,  2.47it/s, loss=0.8405]
+Epoch 6 train:  54%|#####3    | 7/13 [00:04<00:04,  1.26it/s, loss=0.8405]
+Epoch 6 train:  62%|######1   | 8/13 [00:04<00:02,  1.68it/s, loss=0.8405]
+Epoch 6 train:  69%|######9   | 9/13 [00:04<00:01,  2.19it/s, loss=0.8405]
+Epoch 6 train:  77%|#######6  | 10/13 [00:05<00:01,  2.76it/s, loss=0.8405]
+Epoch 6 train:  85%|########4 | 11/13 [00:05<00:00,  2.18it/s, loss=0.8405]
+Epoch 6 train:  92%|#########2| 12/13 [00:05<00:00,  2.74it/s, loss=0.8405]
+Epoch 6 train: 100%|##########| 13/13 [00:06<00:00,  2.28it/s, loss=0.8405]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.12it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.09it/s]
+                                                         
+Epoch   6/30 | train_loss=0.8867 | val_loss=0.7198 | val_PA=0.7748 | val_mCA=0.6215 | val_mIoU=0.4075 | lr=9.05e-04 | elapsed=97s
+
+Epoch 7 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 7 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=1.0232]
+Epoch 7 train:   8%|7         | 1/13 [00:01<00:14,  1.17s/it, loss=1.0232]
+Epoch 7 train:  15%|#5        | 2/13 [00:01<00:06,  1.74it/s, loss=1.0232]
+Epoch 7 train:  23%|##3       | 3/13 [00:01<00:05,  1.78it/s, loss=1.0232]
+Epoch 7 train:  31%|###       | 4/13 [00:02<00:03,  2.51it/s, loss=1.0232]
+Epoch 7 train:  38%|###8      | 5/13 [00:02<00:04,  1.93it/s, loss=1.0232]
+Epoch 7 train:  46%|####6     | 6/13 [00:02<00:02,  2.55it/s, loss=1.0232]
+Epoch 7 train:  54%|#####3    | 7/13 [00:03<00:03,  1.94it/s, loss=1.0232]
+Epoch 7 train:  62%|######1   | 8/13 [00:03<00:01,  2.50it/s, loss=1.0232]
+Epoch 7 train:  69%|######9   | 9/13 [00:04<00:02,  1.94it/s, loss=1.0232]
+Epoch 7 train:  77%|#######6  | 10/13 [00:04<00:01,  2.42it/s, loss=1.0232]
+Epoch 7 train:  85%|########4 | 11/13 [00:05<00:00,  2.08it/s, loss=1.0232]
+Epoch 7 train:  92%|#########2| 12/13 [00:05<00:00,  2.63it/s, loss=1.0232]
+Epoch 7 train: 100%|##########| 13/13 [00:06<00:00,  2.12it/s, loss=1.0232]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.08it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.14it/s]
+                                                         
+Epoch   7/30 | train_loss=0.8732 | val_loss=0.7737 | val_PA=0.7660 | val_mCA=0.5918 | val_mIoU=0.3913 | lr=8.72e-04 | elapsed=105s
+
+Epoch 8 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 8 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.8325]
+Epoch 8 train:   8%|7         | 1/13 [00:01<00:13,  1.10s/it, loss=0.8325]
+Epoch 8 train:  15%|#5        | 2/13 [00:01<00:05,  1.85it/s, loss=0.8325]
+Epoch 8 train:  23%|##3       | 3/13 [00:02<00:10,  1.02s/it, loss=0.8325]
+Epoch 8 train:  31%|###       | 4/13 [00:03<00:07,  1.16it/s, loss=0.8325]
+Epoch 8 train:  38%|###8      | 5/13 [00:03<00:04,  1.61it/s, loss=0.8325]
+Epoch 8 train:  46%|####6     | 6/13 [00:04<00:04,  1.53it/s, loss=0.8325]
+Epoch 8 train:  54%|#####3    | 7/13 [00:04<00:03,  1.83it/s, loss=0.8325]
+Epoch 8 train:  62%|######1   | 8/13 [00:04<00:02,  2.34it/s, loss=0.8325]
+Epoch 8 train:  69%|######9   | 9/13 [00:05<00:01,  2.63it/s, loss=0.8325]
+Epoch 8 train:  77%|#######6  | 10/13 [00:05<00:00,  3.10it/s, loss=0.8325]
+Epoch 8 train:  85%|########4 | 11/13 [00:05<00:00,  3.19it/s, loss=0.8325]
+Epoch 8 train:  92%|#########2| 12/13 [00:05<00:00,  3.52it/s, loss=0.8325]
+Epoch 8 train: 100%|##########| 13/13 [00:06<00:00,  2.86it/s, loss=0.8325]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.19s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.01it/s]
+                                                         
+Epoch   8/30 | train_loss=0.8116 | val_loss=0.8079 | val_PA=0.7412 | val_mCA=0.6097 | val_mIoU=0.3558 | lr=8.35e-04 | elapsed=113s
+
+Epoch 9 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 9 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.8406]
+Epoch 9 train:   8%|7         | 1/13 [00:01<00:12,  1.07s/it, loss=0.8406]
+Epoch 9 train:  15%|#5        | 2/13 [00:01<00:05,  1.89it/s, loss=0.8406]
+Epoch 9 train:  23%|##3       | 3/13 [00:01<00:05,  1.68it/s, loss=0.8406]
+Epoch 9 train:  31%|###       | 4/13 [00:02<00:03,  2.37it/s, loss=0.8406]
+Epoch 9 train:  38%|###8      | 5/13 [00:02<00:04,  1.92it/s, loss=0.8406]
+Epoch 9 train:  46%|####6     | 6/13 [00:02<00:02,  2.53it/s, loss=0.8406]
+Epoch 9 train:  54%|#####3    | 7/13 [00:03<00:02,  2.04it/s, loss=0.8406]
+Epoch 9 train:  62%|######1   | 8/13 [00:03<00:01,  2.57it/s, loss=0.8406]
+Epoch 9 train:  69%|######9   | 9/13 [00:04<00:01,  2.16it/s, loss=0.8406]
+Epoch 9 train:  77%|#######6  | 10/13 [00:04<00:01,  2.58it/s, loss=0.8406]
+Epoch 9 train:  85%|########4 | 11/13 [00:05<00:00,  2.10it/s, loss=0.8406]
+Epoch 9 train:  92%|#########2| 12/13 [00:05<00:00,  2.66it/s, loss=0.8406]
+Epoch 9 train: 100%|##########| 13/13 [00:06<00:00,  2.16it/s, loss=0.8406]
+                                                                           
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.21it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.22it/s]
+                                                         
+Epoch   9/30 | train_loss=0.8089 | val_loss=0.6846 | val_PA=0.7759 | val_mCA=0.6312 | val_mIoU=0.4330 | lr=7.94e-04 | elapsed=121s
+
+Epoch 10 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 10 train:   0%|          | 0/13 [00:00<?, ?it/s, loss=0.9418]
+Epoch 10 train:   8%|7         | 1/13 [00:00<00:11,  1.01it/s, loss=0.9418]
+Epoch 10 train:  15%|#5        | 2/13 [00:01<00:05,  2.02it/s, loss=0.9418]
+Epoch 10 train:  23%|##3       | 3/13 [00:02<00:06,  1.49it/s, loss=0.9418]
+Epoch 10 train:  31%|###       | 4/13 [00:02<00:04,  2.14it/s, loss=0.9418]
+Epoch 10 train:  38%|###8      | 5/13 [00:02<00:04,  1.70it/s, loss=0.9418]
+Epoch 10 train:  46%|####6     | 6/13 [00:03<00:03,  2.28it/s, loss=0.9418]
+Epoch 10 train:  54%|#####3    | 7/13 [00:04<00:03,  1.54it/s, loss=0.9418]
+Epoch 10 train:  62%|######1   | 8/13 [00:04<00:02,  2.04it/s, loss=0.9418]
+Epoch 10 train:  69%|######9   | 9/13 [00:04<00:01,  2.47it/s, loss=0.9418]
+Epoch 10 train:  77%|#######6  | 10/13 [00:04<00:01,  2.92it/s, loss=0.9418]
+Epoch 10 train:  85%|########4 | 11/13 [00:05<00:00,  2.13it/s, loss=0.9418]
+Epoch 10 train:  92%|#########2| 12/13 [00:05<00:00,  2.69it/s, loss=0.9418]
+Epoch 10 train: 100%|##########| 13/13 [00:06<00:00,  2.24it/s, loss=0.9418]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.14it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.02it/s]
+                                                         
+Epoch  10/30 | train_loss=0.7967 | val_loss=0.6953 | val_PA=0.7735 | val_mCA=0.6283 | val_mIoU=0.4355 | lr=7.50e-04 | elapsed=129s
+
+Epoch 11 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 11 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6201]
+Epoch 11 train:   8%|7         | 1/13 [00:01<00:14,  1.19s/it, loss=0.6201]
+Epoch 11 train:  15%|#5        | 2/13 [00:01<00:06,  1.74it/s, loss=0.6201]
+Epoch 11 train:  23%|##3       | 3/13 [00:01<00:05,  1.72it/s, loss=0.6201]
+Epoch 11 train:  31%|###       | 4/13 [00:02<00:03,  2.43it/s, loss=0.6201]
+Epoch 11 train:  38%|###8      | 5/13 [00:02<00:03,  2.08it/s, loss=0.6201]
+Epoch 11 train:  46%|####6     | 6/13 [00:02<00:02,  2.72it/s, loss=0.6201]
+Epoch 11 train:  54%|#####3    | 7/13 [00:03<00:03,  1.84it/s, loss=0.6201]
+Epoch 11 train:  62%|######1   | 8/13 [00:03<00:02,  2.39it/s, loss=0.6201]
+Epoch 11 train:  69%|######9   | 9/13 [00:04<00:01,  2.12it/s, loss=0.6201]
+Epoch 11 train:  77%|#######6  | 10/13 [00:04<00:01,  2.68it/s, loss=0.6201]
+Epoch 11 train:  85%|########4 | 11/13 [00:05<00:00,  2.14it/s, loss=0.6201]
+Epoch 11 train:  92%|#########2| 12/13 [00:05<00:00,  2.69it/s, loss=0.6201]
+Epoch 11 train: 100%|##########| 13/13 [00:06<00:00,  2.25it/s, loss=0.6201]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.12it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.19it/s]
+                                                         
+Epoch  11/30 | train_loss=0.8218 | val_loss=0.7422 | val_PA=0.7260 | val_mCA=0.6418 | val_mIoU=0.3831 | lr=7.03e-04 | elapsed=137s
+
+Epoch 12 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 12 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.8379]
+Epoch 12 train:   8%|7         | 1/13 [00:01<00:14,  1.17s/it, loss=0.8379]
+Epoch 12 train:  15%|#5        | 2/13 [00:01<00:06,  1.71it/s, loss=0.8379]
+Epoch 12 train:  23%|##3       | 3/13 [00:01<00:06,  1.63it/s, loss=0.8379]
+Epoch 12 train:  31%|###       | 4/13 [00:02<00:04,  2.17it/s, loss=0.8379]
+Epoch 12 train:  38%|###8      | 5/13 [00:02<00:04,  1.83it/s, loss=0.8379]
+Epoch 12 train:  46%|####6     | 6/13 [00:03<00:03,  2.23it/s, loss=0.8379]
+Epoch 12 train:  54%|#####3    | 7/13 [00:04<00:03,  1.55it/s, loss=0.8379]
+Epoch 12 train:  62%|######1   | 8/13 [00:04<00:02,  2.05it/s, loss=0.8379]
+Epoch 12 train:  69%|######9   | 9/13 [00:04<00:01,  2.14it/s, loss=0.8379]
+Epoch 12 train:  77%|#######6  | 10/13 [00:04<00:01,  2.71it/s, loss=0.8379]
+Epoch 12 train:  85%|########4 | 11/13 [00:05<00:00,  2.20it/s, loss=0.8379]
+Epoch 12 train:  92%|#########2| 12/13 [00:05<00:00,  2.76it/s, loss=0.8379]
+Epoch 12 train: 100%|##########| 13/13 [00:06<00:00,  2.10it/s, loss=0.8379]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.09it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.09it/s]
+                                                         
+Epoch  12/30 | train_loss=0.7981 | val_loss=0.6953 | val_PA=0.7731 | val_mCA=0.6930 | val_mIoU=0.4516 | lr=6.55e-04 | elapsed=145s
+
+Epoch 13 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 13 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.7080]
+Epoch 13 train:   8%|7         | 1/13 [00:01<00:16,  1.36s/it, loss=0.7080]
+Epoch 13 train:  15%|#5        | 2/13 [00:01<00:07,  1.51it/s, loss=0.7080]
+Epoch 13 train:  23%|##3       | 3/13 [00:02<00:06,  1.66it/s, loss=0.7080]
+Epoch 13 train:  31%|###       | 4/13 [00:02<00:03,  2.36it/s, loss=0.7080]
+Epoch 13 train:  38%|###8      | 5/13 [00:02<00:04,  1.86it/s, loss=0.7080]
+Epoch 13 train:  46%|####6     | 6/13 [00:03<00:02,  2.46it/s, loss=0.7080]
+Epoch 13 train:  54%|#####3    | 7/13 [00:04<00:04,  1.40it/s, loss=0.7080]
+Epoch 13 train:  62%|######1   | 8/13 [00:04<00:03,  1.53it/s, loss=0.7080]
+Epoch 13 train:  69%|######9   | 9/13 [00:05<00:02,  1.78it/s, loss=0.7080]
+Epoch 13 train:  77%|#######6  | 10/13 [00:05<00:01,  2.30it/s, loss=0.7080]
+Epoch 13 train:  85%|########4 | 11/13 [00:05<00:00,  2.62it/s, loss=0.7080]
+Epoch 13 train:  92%|#########2| 12/13 [00:05<00:00,  3.22it/s, loss=0.7080]
+Epoch 13 train: 100%|##########| 13/13 [00:06<00:00,  2.38it/s, loss=0.7080]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.07it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.05it/s]
+                                                         
+Epoch  13/30 | train_loss=0.7404 | val_loss=0.6632 | val_PA=0.7807 | val_mCA=0.7190 | val_mIoU=0.4759 | lr=6.04e-04 | elapsed=154s
+
+Epoch 14 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 14 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.7140]
+Epoch 14 train:   8%|7         | 1/13 [00:01<00:14,  1.24s/it, loss=0.7140]
+Epoch 14 train:  15%|#5        | 2/13 [00:01<00:06,  1.57it/s, loss=0.7140]
+Epoch 14 train:  23%|##3       | 3/13 [00:02<00:09,  1.10it/s, loss=0.7140]
+Epoch 14 train:  31%|###       | 4/13 [00:02<00:05,  1.62it/s, loss=0.7140]
+Epoch 14 train:  38%|###8      | 5/13 [00:03<00:03,  2.23it/s, loss=0.7140]
+Epoch 14 train:  46%|####6     | 6/13 [00:03<00:02,  2.87it/s, loss=0.7140]
+Epoch 14 train:  54%|#####3    | 7/13 [00:03<00:02,  2.46it/s, loss=0.7140]
+Epoch 14 train:  62%|######1   | 8/13 [00:03<00:01,  2.88it/s, loss=0.7140]
+Epoch 14 train:  69%|######9   | 9/13 [00:04<00:02,  1.86it/s, loss=0.7140]
+Epoch 14 train:  77%|#######6  | 10/13 [00:05<00:01,  2.25it/s, loss=0.7140]
+Epoch 14 train:  85%|########4 | 11/13 [00:05<00:00,  2.38it/s, loss=0.7140]
+Epoch 14 train:  92%|#########2| 12/13 [00:05<00:00,  2.82it/s, loss=0.7140]
+Epoch 14 train: 100%|##########| 13/13 [00:06<00:00,  2.22it/s, loss=0.7140]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.13it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.03it/s]
+                                                         
+Epoch  14/30 | train_loss=0.7483 | val_loss=0.6684 | val_PA=0.7718 | val_mCA=0.7303 | val_mIoU=0.4661 | lr=5.52e-04 | elapsed=162s
+
+Epoch 15 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 15 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6748]
+Epoch 15 train:   8%|7         | 1/13 [00:01<00:14,  1.20s/it, loss=0.6748]
+Epoch 15 train:  15%|#5        | 2/13 [00:01<00:06,  1.67it/s, loss=0.6748]
+Epoch 15 train:  23%|##3       | 3/13 [00:02<00:06,  1.50it/s, loss=0.6748]
+Epoch 15 train:  31%|###       | 4/13 [00:02<00:04,  2.17it/s, loss=0.6748]
+Epoch 15 train:  38%|###8      | 5/13 [00:03<00:04,  1.76it/s, loss=0.6748]
+Epoch 15 train:  46%|####6     | 6/13 [00:03<00:02,  2.35it/s, loss=0.6748]
+Epoch 15 train:  54%|#####3    | 7/13 [00:03<00:03,  1.83it/s, loss=0.6748]
+Epoch 15 train:  62%|######1   | 8/13 [00:04<00:02,  2.39it/s, loss=0.6748]
+Epoch 15 train:  69%|######9   | 9/13 [00:04<00:01,  2.02it/s, loss=0.6748]
+Epoch 15 train:  77%|#######6  | 10/13 [00:04<00:01,  2.57it/s, loss=0.6748]
+Epoch 15 train:  85%|########4 | 11/13 [00:05<00:01,  1.99it/s, loss=0.6748]
+Epoch 15 train:  92%|#########2| 12/13 [00:05<00:00,  2.53it/s, loss=0.6748]
+Epoch 15 train: 100%|##########| 13/13 [00:06<00:00,  2.19it/s, loss=0.6748]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.06it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.05it/s]
+                                                         
+Epoch  15/30 | train_loss=0.6980 | val_loss=0.6540 | val_PA=0.7843 | val_mCA=0.7274 | val_mIoU=0.4887 | lr=5.00e-04 | elapsed=171s
+
+Epoch 16 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 16 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.7161]
+Epoch 16 train:   8%|7         | 1/13 [00:01<00:21,  1.76s/it, loss=0.7161]
+Epoch 16 train:  15%|#5        | 2/13 [00:01<00:09,  1.21it/s, loss=0.7161]
+Epoch 16 train:  23%|##3       | 3/13 [00:02<00:06,  1.58it/s, loss=0.7161]
+Epoch 16 train:  31%|###       | 4/13 [00:02<00:04,  2.17it/s, loss=0.7161]
+Epoch 16 train:  38%|###8      | 5/13 [00:03<00:04,  1.78it/s, loss=0.7161]
+Epoch 16 train:  46%|####6     | 6/13 [00:03<00:03,  1.95it/s, loss=0.7161]
+Epoch 16 train:  54%|#####3    | 7/13 [00:04<00:03,  1.96it/s, loss=0.7161]
+Epoch 16 train:  62%|######1   | 8/13 [00:04<00:02,  2.48it/s, loss=0.7161]
+Epoch 16 train:  69%|######9   | 9/13 [00:05<00:02,  1.80it/s, loss=0.7161]
+Epoch 16 train:  77%|#######6  | 10/13 [00:05<00:01,  2.32it/s, loss=0.7161]
+Epoch 16 train:  85%|########4 | 11/13 [00:06<00:01,  1.91it/s, loss=0.7161]
+Epoch 16 train:  92%|#########2| 12/13 [00:06<00:00,  2.43it/s, loss=0.7161]
+Epoch 16 train: 100%|##########| 13/13 [00:06<00:00,  2.19it/s, loss=0.7161]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.05it/s]
+Validating:  50%|#####     | 2/4 [00:01<00:00,  2.17it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.08it/s]
+                                                         
+Epoch  16/30 | train_loss=0.6876 | val_loss=0.6583 | val_PA=0.7868 | val_mCA=0.7285 | val_mIoU=0.4723 | lr=4.48e-04 | elapsed=179s
+
+Epoch 17 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 17 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.5944]
+Epoch 17 train:   8%|7         | 1/13 [00:01<00:13,  1.09s/it, loss=0.5944]
+Epoch 17 train:  15%|#5        | 2/13 [00:01<00:05,  1.86it/s, loss=0.5944]
+Epoch 17 train:  23%|##3       | 3/13 [00:02<00:06,  1.53it/s, loss=0.5944]
+Epoch 17 train:  31%|###       | 4/13 [00:02<00:04,  2.20it/s, loss=0.5944]
+Epoch 17 train:  38%|###8      | 5/13 [00:03<00:04,  1.70it/s, loss=0.5944]
+Epoch 17 train:  46%|####6     | 6/13 [00:03<00:03,  2.26it/s, loss=0.5944]
+Epoch 17 train:  54%|#####3    | 7/13 [00:03<00:03,  1.84it/s, loss=0.5944]
+Epoch 17 train:  62%|######1   | 8/13 [00:04<00:02,  2.39it/s, loss=0.5944]
+Epoch 17 train:  69%|######9   | 9/13 [00:04<00:02,  1.92it/s, loss=0.5944]
+Epoch 17 train:  77%|#######6  | 10/13 [00:04<00:01,  2.46it/s, loss=0.5944]
+Epoch 17 train:  85%|########4 | 11/13 [00:05<00:00,  2.17it/s, loss=0.5944]
+Epoch 17 train:  92%|#########2| 12/13 [00:05<00:00,  2.73it/s, loss=0.5944]
+Epoch 17 train: 100%|##########| 13/13 [00:06<00:00,  2.26it/s, loss=0.5944]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.02it/s]
+Validating:  50%|#####     | 2/4 [00:01<00:00,  2.15it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.63it/s]
+                                                         
+Epoch  17/30 | train_loss=0.6950 | val_loss=0.6499 | val_PA=0.7748 | val_mCA=0.7341 | val_mIoU=0.4684 | lr=3.96e-04 | elapsed=188s
+
+Epoch 18 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 18 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6222]
+Epoch 18 train:   8%|7         | 1/13 [00:01<00:15,  1.29s/it, loss=0.6222]
+Epoch 18 train:  15%|#5        | 2/13 [00:01<00:06,  1.62it/s, loss=0.6222]
+Epoch 18 train:  23%|##3       | 3/13 [00:02<00:07,  1.41it/s, loss=0.6222]
+Epoch 18 train:  31%|###       | 4/13 [00:02<00:04,  2.05it/s, loss=0.6222]
+Epoch 18 train:  38%|###8      | 5/13 [00:03<00:04,  1.64it/s, loss=0.6222]
+Epoch 18 train:  46%|####6     | 6/13 [00:03<00:03,  2.21it/s, loss=0.6222]
+Epoch 18 train:  54%|#####3    | 7/13 [00:04<00:03,  1.77it/s, loss=0.6222]
+Epoch 18 train:  62%|######1   | 8/13 [00:04<00:02,  2.07it/s, loss=0.6222]
+Epoch 18 train:  69%|######9   | 9/13 [00:05<00:01,  2.02it/s, loss=0.6222]
+Epoch 18 train:  77%|#######6  | 10/13 [00:05<00:01,  1.97it/s, loss=0.6222]
+Epoch 18 train:  85%|########4 | 11/13 [00:06<00:00,  2.00it/s, loss=0.6222]
+Epoch 18 train:  92%|#########2| 12/13 [00:06<00:00,  1.94it/s, loss=0.6222]
+Epoch 18 train: 100%|##########| 13/13 [00:06<00:00,  2.30it/s, loss=0.6222]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.00s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.13it/s]
+                                                         
+Epoch  18/30 | train_loss=0.6730 | val_loss=0.6439 | val_PA=0.7806 | val_mCA=0.7327 | val_mIoU=0.4750 | lr=3.45e-04 | elapsed=197s
+
+Epoch 19 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 19 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6032]
+Epoch 19 train:   8%|7         | 1/13 [00:01<00:13,  1.15s/it, loss=0.6032]
+Epoch 19 train:  15%|#5        | 2/13 [00:01<00:06,  1.78it/s, loss=0.6032]
+Epoch 19 train:  23%|##3       | 3/13 [00:01<00:05,  1.68it/s, loss=0.6032]
+Epoch 19 train:  31%|###       | 4/13 [00:02<00:04,  2.20it/s, loss=0.6032]
+Epoch 19 train:  38%|###8      | 5/13 [00:02<00:04,  1.88it/s, loss=0.6032]
+Epoch 19 train:  46%|####6     | 6/13 [00:03<00:03,  2.19it/s, loss=0.6032]
+Epoch 19 train:  54%|#####3    | 7/13 [00:03<00:03,  1.94it/s, loss=0.6032]
+Epoch 19 train:  62%|######1   | 8/13 [00:04<00:02,  2.23it/s, loss=0.6032]
+Epoch 19 train:  69%|######9   | 9/13 [00:04<00:01,  2.01it/s, loss=0.6032]
+Epoch 19 train:  77%|#######6  | 10/13 [00:04<00:01,  2.47it/s, loss=0.6032]
+Epoch 19 train:  85%|########4 | 11/13 [00:05<00:00,  2.01it/s, loss=0.6032]
+Epoch 19 train:  92%|#########2| 12/13 [00:05<00:00,  2.45it/s, loss=0.6032]
+Epoch 19 train: 100%|##########| 13/13 [00:06<00:00,  1.95it/s, loss=0.6032]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.26s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.87it/s]
+                                                         
+Epoch  19/30 | train_loss=0.6904 | val_loss=0.6450 | val_PA=0.7811 | val_mCA=0.7385 | val_mIoU=0.4658 | lr=2.97e-04 | elapsed=205s
+
+Epoch 20 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 20 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.5501]
+Epoch 20 train:   8%|7         | 1/13 [00:01<00:15,  1.33s/it, loss=0.5501]
+Epoch 20 train:  15%|#5        | 2/13 [00:01<00:08,  1.26it/s, loss=0.5501]
+Epoch 20 train:  23%|##3       | 3/13 [00:02<00:06,  1.46it/s, loss=0.5501]
+Epoch 20 train:  31%|###       | 4/13 [00:02<00:04,  2.08it/s, loss=0.5501]
+Epoch 20 train:  38%|###8      | 5/13 [00:03<00:05,  1.51it/s, loss=0.5501]
+Epoch 20 train:  46%|####6     | 6/13 [00:03<00:03,  1.86it/s, loss=0.5501]
+Epoch 20 train:  54%|#####3    | 7/13 [00:04<00:03,  1.68it/s, loss=0.5501]
+Epoch 20 train:  62%|######1   | 8/13 [00:04<00:02,  2.19it/s, loss=0.5501]
+Epoch 20 train:  69%|######9   | 9/13 [00:05<00:02,  1.75it/s, loss=0.5501]
+Epoch 20 train:  77%|#######6  | 10/13 [00:05<00:01,  2.21it/s, loss=0.5501]
+Epoch 20 train:  85%|########4 | 11/13 [00:06<00:01,  1.65it/s, loss=0.5501]
+Epoch 20 train:  92%|#########2| 12/13 [00:06<00:00,  2.14it/s, loss=0.5501]
+Epoch 20 train: 100%|##########| 13/13 [00:07<00:00,  1.97it/s, loss=0.5501]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.03it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.04it/s]
+                                                         
+Epoch  20/30 | train_loss=0.6778 | val_loss=0.6528 | val_PA=0.7634 | val_mCA=0.7481 | val_mIoU=0.4741 | lr=2.50e-04 | elapsed=215s
+
+Epoch 21 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 21 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6608]
+Epoch 21 train:   8%|7         | 1/13 [00:01<00:13,  1.14s/it, loss=0.6608]
+Epoch 21 train:  15%|#5        | 2/13 [00:01<00:06,  1.76it/s, loss=0.6608]
+Epoch 21 train:  23%|##3       | 3/13 [00:02<00:06,  1.56it/s, loss=0.6608]
+Epoch 21 train:  31%|###       | 4/13 [00:02<00:04,  2.23it/s, loss=0.6608]
+Epoch 21 train:  38%|###8      | 5/13 [00:02<00:04,  1.78it/s, loss=0.6608]
+Epoch 21 train:  46%|####6     | 6/13 [00:03<00:03,  2.29it/s, loss=0.6608]
+Epoch 21 train:  54%|#####3    | 7/13 [00:04<00:04,  1.45it/s, loss=0.6608]
+Epoch 21 train:  62%|######1   | 8/13 [00:04<00:02,  1.92it/s, loss=0.6608]
+Epoch 21 train:  69%|######9   | 9/13 [00:05<00:02,  1.57it/s, loss=0.6608]
+Epoch 21 train:  77%|#######6  | 10/13 [00:05<00:01,  1.96it/s, loss=0.6608]
+Epoch 21 train:  85%|########4 | 11/13 [00:06<00:01,  1.72it/s, loss=0.6608]
+Epoch 21 train:  92%|#########2| 12/13 [00:06<00:00,  2.22it/s, loss=0.6608]
+Epoch 21 train: 100%|##########| 13/13 [00:07<00:00,  1.82it/s, loss=0.6608]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:04,  1.61s/it]
+Validating:  75%|#######5  | 3/4 [00:02<00:00,  1.68it/s]
+                                                         
+Epoch  21/30 | train_loss=0.6527 | val_loss=0.6322 | val_PA=0.7795 | val_mCA=0.7444 | val_mIoU=0.4842 | lr=2.06e-04 | elapsed=224s
+
+Epoch 22 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 22 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.5387]
+Epoch 22 train:   8%|7         | 1/13 [00:01<00:17,  1.45s/it, loss=0.5387]
+Epoch 22 train:  15%|#5        | 2/13 [00:01<00:07,  1.43it/s, loss=0.5387]
+Epoch 22 train:  23%|##3       | 3/13 [00:02<00:08,  1.11it/s, loss=0.5387]
+Epoch 22 train:  31%|###       | 4/13 [00:02<00:05,  1.65it/s, loss=0.5387]
+Epoch 22 train:  38%|###8      | 5/13 [00:03<00:06,  1.30it/s, loss=0.5387]
+Epoch 22 train:  46%|####6     | 6/13 [00:04<00:03,  1.79it/s, loss=0.5387]
+Epoch 22 train:  54%|#####3    | 7/13 [00:05<00:04,  1.23it/s, loss=0.5387]
+Epoch 22 train:  62%|######1   | 8/13 [00:05<00:03,  1.66it/s, loss=0.5387]
+Epoch 22 train:  69%|######9   | 9/13 [00:07<00:03,  1.16it/s, loss=0.5387]
+Epoch 22 train:  77%|#######6  | 10/13 [00:07<00:01,  1.56it/s, loss=0.5387]
+Epoch 22 train:  85%|########4 | 11/13 [00:08<00:01,  1.21it/s, loss=0.5387]
+Epoch 22 train:  92%|#########2| 12/13 [00:08<00:00,  1.61it/s, loss=0.5387]
+Epoch 22 train: 100%|##########| 13/13 [00:09<00:00,  1.22it/s, loss=0.5387]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.24s/it]
+Validating:  50%|#####     | 2/4 [00:01<00:01,  1.69it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.01it/s]
+                                                         
+Epoch  22/30 | train_loss=0.6413 | val_loss=0.6317 | val_PA=0.7818 | val_mCA=0.7495 | val_mIoU=0.4787 | lr=1.65e-04 | elapsed=236s
+
+Epoch 23 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 23 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6188]
+Epoch 23 train:   8%|7         | 1/13 [00:01<00:18,  1.56s/it, loss=0.6188]
+Epoch 23 train:  15%|#5        | 2/13 [00:02<00:10,  1.09it/s, loss=0.6188]
+Epoch 23 train:  23%|##3       | 3/13 [00:02<00:06,  1.49it/s, loss=0.6188]
+Epoch 23 train:  31%|###       | 4/13 [00:02<00:04,  1.85it/s, loss=0.6188]
+Epoch 23 train:  38%|###8      | 5/13 [00:03<00:05,  1.37it/s, loss=0.6188]
+Epoch 23 train:  46%|####6     | 6/13 [00:04<00:03,  1.76it/s, loss=0.6188]
+Epoch 23 train:  54%|#####3    | 7/13 [00:04<00:03,  1.94it/s, loss=0.6188]
+Epoch 23 train:  62%|######1   | 8/13 [00:04<00:02,  2.08it/s, loss=0.6188]
+Epoch 23 train:  69%|######9   | 9/13 [00:05<00:02,  1.96it/s, loss=0.6188]
+Epoch 23 train:  77%|#######6  | 10/13 [00:05<00:01,  2.25it/s, loss=0.6188]
+Epoch 23 train:  85%|########4 | 11/13 [00:06<00:00,  2.01it/s, loss=0.6188]
+Epoch 23 train:  92%|#########2| 12/13 [00:06<00:00,  2.50it/s, loss=0.6188]
+Epoch 23 train: 100%|##########| 13/13 [00:07<00:00,  2.15it/s, loss=0.6188]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.12s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.03it/s]
+                                                         
+Epoch  23/30 | train_loss=0.6285 | val_loss=0.6267 | val_PA=0.7799 | val_mCA=0.7419 | val_mIoU=0.4946 | lr=1.28e-04 | elapsed=246s
+
+Epoch 24 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 24 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6874]
+Epoch 24 train:   8%|7         | 1/13 [00:01<00:13,  1.09s/it, loss=0.6874]
+Epoch 24 train:  15%|#5        | 2/13 [00:01<00:06,  1.83it/s, loss=0.6874]
+Epoch 24 train:  23%|##3       | 3/13 [00:02<00:06,  1.49it/s, loss=0.6874]
+Epoch 24 train:  31%|###       | 4/13 [00:02<00:04,  2.15it/s, loss=0.6874]
+Epoch 24 train:  38%|###8      | 5/13 [00:02<00:04,  1.88it/s, loss=0.6874]
+Epoch 24 train:  46%|####6     | 6/13 [00:03<00:02,  2.47it/s, loss=0.6874]
+Epoch 24 train:  54%|#####3    | 7/13 [00:03<00:03,  1.91it/s, loss=0.6874]
+Epoch 24 train:  62%|######1   | 8/13 [00:04<00:02,  2.27it/s, loss=0.6874]
+Epoch 24 train:  69%|######9   | 9/13 [00:04<00:02,  1.91it/s, loss=0.6874]
+Epoch 24 train:  77%|#######6  | 10/13 [00:04<00:01,  2.42it/s, loss=0.6874]
+Epoch 24 train:  85%|########4 | 11/13 [00:05<00:01,  1.68it/s, loss=0.6874]
+Epoch 24 train:  92%|#########2| 12/13 [00:06<00:00,  2.17it/s, loss=0.6874]
+Epoch 24 train: 100%|##########| 13/13 [00:06<00:00,  1.98it/s, loss=0.6874]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:04,  1.39s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.73it/s]
+                                                         
+Epoch  24/30 | train_loss=0.6571 | val_loss=0.6362 | val_PA=0.7788 | val_mCA=0.7403 | val_mIoU=0.4868 | lr=9.55e-05 | elapsed=254s
+
+Epoch 25 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 25 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.7630]
+Epoch 25 train:   8%|7         | 1/13 [00:01<00:17,  1.44s/it, loss=0.7630]
+Epoch 25 train:  15%|#5        | 2/13 [00:01<00:07,  1.46it/s, loss=0.7630]
+Epoch 25 train:  23%|##3       | 3/13 [00:02<00:06,  1.48it/s, loss=0.7630]
+Epoch 25 train:  31%|###       | 4/13 [00:02<00:04,  2.13it/s, loss=0.7630]
+Epoch 25 train:  38%|###8      | 5/13 [00:03<00:04,  1.62it/s, loss=0.7630]
+Epoch 25 train:  46%|####6     | 6/13 [00:03<00:03,  2.16it/s, loss=0.7630]
+Epoch 25 train:  54%|#####3    | 7/13 [00:04<00:03,  1.72it/s, loss=0.7630]
+Epoch 25 train:  62%|######1   | 8/13 [00:04<00:02,  2.20it/s, loss=0.7630]
+Epoch 25 train:  69%|######9   | 9/13 [00:05<00:02,  1.76it/s, loss=0.7630]
+Epoch 25 train:  77%|#######6  | 10/13 [00:05<00:01,  2.27it/s, loss=0.7630]
+Epoch 25 train:  85%|########4 | 11/13 [00:06<00:01,  1.92it/s, loss=0.7630]
+Epoch 25 train:  92%|#########2| 12/13 [00:06<00:00,  2.45it/s, loss=0.7630]
+Epoch 25 train: 100%|##########| 13/13 [00:06<00:00,  2.02it/s, loss=0.7630]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.15it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.05it/s]
+                                                         
+Epoch  25/30 | train_loss=0.6486 | val_loss=0.6256 | val_PA=0.7848 | val_mCA=0.7455 | val_mIoU=0.4872 | lr=6.70e-05 | elapsed=263s
+
+Epoch 26 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 26 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6507]
+Epoch 26 train:   8%|7         | 1/13 [00:01<00:15,  1.31s/it, loss=0.6507]
+Epoch 26 train:  15%|#5        | 2/13 [00:01<00:06,  1.59it/s, loss=0.6507]
+Epoch 26 train:  23%|##3       | 3/13 [00:02<00:07,  1.26it/s, loss=0.6507]
+Epoch 26 train:  31%|###       | 4/13 [00:02<00:04,  1.84it/s, loss=0.6507]
+Epoch 26 train:  38%|###8      | 5/13 [00:03<00:05,  1.56it/s, loss=0.6507]
+Epoch 26 train:  46%|####6     | 6/13 [00:03<00:03,  2.10it/s, loss=0.6507]
+Epoch 26 train:  54%|#####3    | 7/13 [00:05<00:04,  1.21it/s, loss=0.6507]
+Epoch 26 train:  62%|######1   | 8/13 [00:05<00:04,  1.20it/s, loss=0.6507]
+Epoch 26 train:  69%|######9   | 9/13 [00:06<00:02,  1.59it/s, loss=0.6507]
+Epoch 26 train:  77%|#######6  | 10/13 [00:06<00:01,  2.07it/s, loss=0.6507]
+Epoch 26 train:  85%|########4 | 11/13 [00:06<00:00,  2.62it/s, loss=0.6507]
+Epoch 26 train:  92%|#########2| 12/13 [00:06<00:00,  3.08it/s, loss=0.6507]
+Epoch 26 train: 100%|##########| 13/13 [00:07<00:00,  2.81it/s, loss=0.6507]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:04,  1.40s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.11it/s]
+                                                         
+Epoch  26/30 | train_loss=0.6563 | val_loss=0.6205 | val_PA=0.7859 | val_mCA=0.7491 | val_mIoU=0.4827 | lr=4.32e-05 | elapsed=272s
+
+Epoch 27 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 27 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.6375]
+Epoch 27 train:   8%|7         | 1/13 [00:01<00:14,  1.25s/it, loss=0.6375]
+Epoch 27 train:  15%|#5        | 2/13 [00:01<00:06,  1.66it/s, loss=0.6375]
+Epoch 27 train:  23%|##3       | 3/13 [00:02<00:06,  1.57it/s, loss=0.6375]
+Epoch 27 train:  31%|###       | 4/13 [00:02<00:04,  2.23it/s, loss=0.6375]
+Epoch 27 train:  38%|###8      | 5/13 [00:03<00:04,  1.75it/s, loss=0.6375]
+Epoch 27 train:  46%|####6     | 6/13 [00:03<00:03,  2.32it/s, loss=0.6375]
+Epoch 27 train:  54%|#####3    | 7/13 [00:03<00:03,  1.83it/s, loss=0.6375]
+Epoch 27 train:  62%|######1   | 8/13 [00:04<00:02,  2.31it/s, loss=0.6375]
+Epoch 27 train:  69%|######9   | 9/13 [00:04<00:02,  1.97it/s, loss=0.6375]
+Epoch 27 train:  77%|#######6  | 10/13 [00:04<00:01,  2.51it/s, loss=0.6375]
+Epoch 27 train:  85%|########4 | 11/13 [00:05<00:01,  1.98it/s, loss=0.6375]
+Epoch 27 train:  92%|#########2| 12/13 [00:05<00:00,  2.50it/s, loss=0.6375]
+Epoch 27 train: 100%|##########| 13/13 [00:06<00:00,  2.08it/s, loss=0.6375]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.02it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  2.01it/s]
+                                                         
+Epoch  27/30 | train_loss=0.6292 | val_loss=0.6217 | val_PA=0.7828 | val_mCA=0.7518 | val_mIoU=0.4744 | lr=2.45e-05 | elapsed=280s
+
+Epoch 28 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 28 train:   0%|          | 0/13 [00:03<?, ?it/s, loss=0.7001]
+Epoch 28 train:   8%|7         | 1/13 [00:03<00:43,  3.61s/it, loss=0.7001]
+Epoch 28 train:  15%|#5        | 2/13 [00:03<00:18,  1.69s/it, loss=0.7001]
+Epoch 28 train:  23%|##3       | 3/13 [00:09<00:32,  3.22s/it, loss=0.7001]
+Epoch 28 train:  31%|###       | 4/13 [00:09<00:18,  2.10s/it, loss=0.7001]
+Epoch 28 train:  38%|###8      | 5/13 [00:13<00:24,  3.01s/it, loss=0.7001]
+Epoch 28 train:  46%|####6     | 6/13 [00:14<00:14,  2.11s/it, loss=0.7001]
+Epoch 28 train:  54%|#####3    | 7/13 [00:18<00:16,  2.81s/it, loss=0.7001]
+Epoch 28 train:  62%|######1   | 8/13 [00:18<00:10,  2.02s/it, loss=0.7001]
+Epoch 28 train:  69%|######9   | 9/13 [00:23<00:11,  2.91s/it, loss=0.7001]
+Epoch 28 train:  77%|#######6  | 10/13 [00:24<00:06,  2.12s/it, loss=0.7001]
+Epoch 28 train:  85%|########4 | 11/13 [00:29<00:05,  2.96s/it, loss=0.7001]
+Epoch 28 train:  92%|#########2| 12/13 [00:29<00:02,  2.17s/it, loss=0.7001]
+Epoch 28 train: 100%|##########| 13/13 [00:30<00:00,  1.81s/it, loss=0.7001]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.06it/s]
+Validating:  50%|#####     | 2/4 [00:01<00:00,  2.23it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.85it/s]
+                                                         
+Epoch  28/30 | train_loss=0.6287 | val_loss=0.6261 | val_PA=0.7819 | val_mCA=0.7512 | val_mIoU=0.4837 | lr=1.09e-05 | elapsed=313s
+
+Epoch 29 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 29 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.5716]
+Epoch 29 train:   8%|7         | 1/13 [00:01<00:13,  1.15s/it, loss=0.5716]
+Epoch 29 train:  15%|#5        | 2/13 [00:01<00:06,  1.71it/s, loss=0.5716]
+Epoch 29 train:  23%|##3       | 3/13 [00:01<00:06,  1.64it/s, loss=0.5716]
+Epoch 29 train:  31%|###       | 4/13 [00:02<00:03,  2.28it/s, loss=0.5716]
+Epoch 29 train:  38%|###8      | 5/13 [00:02<00:04,  1.89it/s, loss=0.5716]
+Epoch 29 train:  46%|####6     | 6/13 [00:03<00:02,  2.46it/s, loss=0.5716]
+Epoch 29 train:  54%|#####3    | 7/13 [00:03<00:03,  1.88it/s, loss=0.5716]
+Epoch 29 train:  62%|######1   | 8/13 [00:03<00:02,  2.36it/s, loss=0.5716]
+Epoch 29 train:  69%|######9   | 9/13 [00:04<00:02,  1.92it/s, loss=0.5716]
+Epoch 29 train:  77%|#######6  | 10/13 [00:04<00:01,  2.39it/s, loss=0.5716]
+Epoch 29 train:  85%|########4 | 11/13 [00:05<00:01,  1.87it/s, loss=0.5716]
+Epoch 29 train:  92%|#########2| 12/13 [00:05<00:00,  2.36it/s, loss=0.5716]
+Epoch 29 train: 100%|##########| 13/13 [00:06<00:00,  1.74it/s, loss=0.5716]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:01<00:03,  1.05s/it]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.64it/s]
+                                                         
+Epoch  29/30 | train_loss=0.6564 | val_loss=0.6239 | val_PA=0.7816 | val_mCA=0.7515 | val_mIoU=0.4868 | lr=2.74e-06 | elapsed=321s
+
+Epoch 30 train:   0%|          | 0/13 [00:00<?, ?it/s]
+Epoch 30 train:   0%|          | 0/13 [00:01<?, ?it/s, loss=0.7076]
+Epoch 30 train:   8%|7         | 1/13 [00:01<00:12,  1.01s/it, loss=0.7076]
+Epoch 30 train:  15%|#5        | 2/13 [00:01<00:05,  1.96it/s, loss=0.7076]
+Epoch 30 train:  23%|##3       | 3/13 [00:01<00:06,  1.61it/s, loss=0.7076]
+Epoch 30 train:  31%|###       | 4/13 [00:02<00:04,  2.06it/s, loss=0.7076]
+Epoch 30 train:  38%|###8      | 5/13 [00:03<00:05,  1.58it/s, loss=0.7076]
+Epoch 30 train:  46%|####6     | 6/13 [00:03<00:03,  1.93it/s, loss=0.7076]
+Epoch 30 train:  54%|#####3    | 7/13 [00:04<00:03,  1.56it/s, loss=0.7076]
+Epoch 30 train:  62%|######1   | 8/13 [00:04<00:02,  1.82it/s, loss=0.7076]
+Epoch 30 train:  69%|######9   | 9/13 [00:05<00:02,  1.50it/s, loss=0.7076]
+Epoch 30 train:  77%|#######6  | 10/13 [00:05<00:01,  1.85it/s, loss=0.7076]
+Epoch 30 train:  85%|########4 | 11/13 [00:06<00:01,  1.66it/s, loss=0.7076]
+Epoch 30 train:  92%|#########2| 12/13 [00:06<00:00,  2.04it/s, loss=0.7076]
+Epoch 30 train: 100%|##########| 13/13 [00:07<00:00,  1.75it/s, loss=0.7076]
+                                                                            
+
+Validating:   0%|          | 0/4 [00:00<?, ?it/s]
+Validating:  25%|##5       | 1/4 [00:00<00:02,  1.05it/s]
+Validating:  75%|#######5  | 3/4 [00:01<00:00,  1.80it/s]
+                                                         
+Epoch  30/30 | train_loss=0.6216 | val_loss=0.6232 | val_PA=0.7807 | val_mCA=0.7507 | val_mIoU=0.4856 | lr=0.00e+00 | elapsed=331s
+
+======================================================================
+Training finished.
+  Experiment:       intermediate_fusion
+  Best val mCA:     0.7518
+  Best epoch:       27/30
+  Checkpoint:       checkpoints\intermediate_fusion\best.pt
+  Total time:       331s (5.5 min)
+======================================================================

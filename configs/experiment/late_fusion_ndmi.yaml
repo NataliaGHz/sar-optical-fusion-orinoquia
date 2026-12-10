@@ -1,0 +1,9 @@
+# @package _global_
+# ADAPTADO (Entrega 2): igual que late_fusion, con NDMI en la rama óptica
+
+defaults:
+  - override /model: unet_late_fusion_ndmi
+
+experiment:
+  name: late_fusion_ndmi
+  description: "Fusion 2 + NDMI: doble encoder, rama S2 con 10 bandas + NDMI"

@@ -1,0 +1,11 @@
+# ADAPTADO (Entrega 2): fusión tardía con NDMI en la rama óptica
+name: unet_late_fusion_ndmi
+architecture: dual_encoder_unet
+encoder_name: resnet18
+encoder_weights: imagenet
+in_channels_a: 2       # S1: VV, VH
+in_channels_b: 11      # S2: 10 bandas + NDMI
+modality: fusion
+model_input_keys: ["s1", "s2"]
+fusion_type: late
+add_ndmi: true

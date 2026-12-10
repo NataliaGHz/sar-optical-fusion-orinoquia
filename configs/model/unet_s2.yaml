@@ -1,0 +1,7 @@
+name: unet_s2
+architecture: unet
+encoder_name: resnet18
+encoder_weights: imagenet
+in_channels: 10
+modality: s2
+model_input_keys: ["s2"]

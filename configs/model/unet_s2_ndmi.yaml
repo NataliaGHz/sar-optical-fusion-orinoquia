@@ -1,0 +1,9 @@
+# ADAPTADO (Entrega 2): S2 (10 bandas) + NDMI como banda 11
+name: unet_s2_ndmi
+architecture: unet
+encoder_name: resnet18
+encoder_weights: imagenet
+in_channels: 11
+modality: s2
+model_input_keys: ["s2"]
+add_ndmi: true

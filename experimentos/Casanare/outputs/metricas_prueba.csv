@@ -1,0 +1,10 @@
+Modelo,OA (%),mCA (%),mIoU (%)
+Solo S1,50.59,56.77,34.9
+Solo S2,68.79,59.84,38.99
+Solo S2 + NDMI,70.37,64.32,43.27
+F. temprana,70.24,63.69,45.51
+F. temprana + NDMI,69.89,69.64,46.72
+F. intermedia,69.78,70.88,46.85
+F. intermedia + NDMI,70.31,70.12,47.15
+F. tardía,69.94,70.3,48.23
+F. tardía + NDMI,70.23,57.81,41.04

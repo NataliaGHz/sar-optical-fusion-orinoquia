@@ -1,0 +1,11 @@
+# ADAPTADO (Entrega 2): fusión intermedia SIN NDMI
+# Encoders separados hasta la etapa 3, etapas 4-5 compartidas
+name: unet_intermediate_fusion
+architecture: intermediate_fusion_unet
+encoder_name: resnet18
+encoder_weights: imagenet
+in_channels_a: 2       # S1: VV, VH
+in_channels_b: 10      # S2: 10 bandas
+modality: fusion
+model_input_keys: ["s1", "s2"]
+fusion_type: intermediate
