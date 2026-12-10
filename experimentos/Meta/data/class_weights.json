@@ -1,0 +1,74 @@
+{
+  "method": "inverse_sqrt_frequency_normalized",
+  "source_split": "train",
+  "source_n_patches": 1966,
+  "total_pixels": 128843776,
+  "per_class": [
+    {
+      "train_id": 0,
+      "name": "Bosque",
+      "pixel_count": 24271088,
+      "frequency": 0.18837609975044506,
+      "weight": 0.2195004382329844
+    },
+    {
+      "train_id": 1,
+      "name": "Sabanas",
+      "pixel_count": 61086519,
+      "frequency": 0.4741130762886055,
+      "weight": 0.1383589715812084
+    },
+    {
+      "train_id": 2,
+      "name": "Pastizales",
+      "pixel_count": 34348210,
+      "frequency": 0.2665880422504848,
+      "weight": 0.18451342029229897
+    },
+    {
+      "train_id": 3,
+      "name": "Humedales",
+      "pixel_count": 5261553,
+      "frequency": 0.04083668736936117,
+      "weight": 0.4714363214618662
+    },
+    {
+      "train_id": 4,
+      "name": "Cultivos",
+      "pixel_count": 3041568,
+      "frequency": 0.02360663506167345,
+      "weight": 0.6200564776846311
+    },
+    {
+      "train_id": 5,
+      "name": "Urbano",
+      "pixel_count": 204179,
+      "frequency": 0.001584702081379546,
+      "weight": 2.39317511281097
+    },
+    {
+      "train_id": 6,
+      "name": "Suelo desnudo",
+      "pixel_count": 226581,
+      "frequency": 0.0017585715587844926,
+      "weight": 2.271790449688799
+    },
+    {
+      "train_id": 7,
+      "name": "Agua",
+      "pixel_count": 404078,
+      "frequency": 0.003136185639265959,
+      "weight": 1.7011688082472423
+    }
+  ],
+  "weights": [
+    0.2195004382329844,
+    0.1383589715812084,
+    0.18451342029229897,
+    0.4714363214618662,
+    0.6200564776846311,
+    2.39317511281097,
+    2.271790449688799,
+    1.7011688082472423
+  ]
+}

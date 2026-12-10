@@ -1,0 +1,5 @@
+Modelo,Bosque,Sabanas,Pastizales,Humedales,Cultivos,Urbano,Suelo desnudo,Agua
+Solo Sentinel-1,76.95,84.93,61.22,38.36,25.83,36.88,3.88,44.56
+Solo Sentinel-2,86.05,92.71,60.37,65.99,67.26,30.18,0.28,50.42
+Fusión temprana,86.33,92.38,62.26,68.62,62.61,56.73,0.52,56.19
+Fusión tardía,91.55,92.74,57.82,71.73,71.61,50.55,1.14,52.59

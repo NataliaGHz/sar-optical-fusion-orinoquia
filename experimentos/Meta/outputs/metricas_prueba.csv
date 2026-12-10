@@ -1,0 +1,5 @@
+Modelo,OA (%),mCA (%),mIoU (%)
+Solo Sentinel-1,65.0,60.45,35.09
+Solo Sentinel-2,73.95,63.77,41.65
+Fusión temprana,74.97,64.63,45.53
+Fusión tardía,72.83,63.34,43.32

@@ -1,0 +1,5 @@
+Modelo,Mejor época,OA (%),mCA (%),mIoU (%)
+Solo Sentinel-1,30,78.92,68.79,45.22
+Solo Sentinel-2,29,83.66,78.68,52.79
+Fusión temprana,29,84.23,80.65,53.63
+Fusión tardía,24,83.93,81.45,53.25

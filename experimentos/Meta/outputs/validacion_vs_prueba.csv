@@ -1,0 +1,5 @@
+Modelo,OA val,OA prueba,mCA val,mCA prueba,mIoU val,mIoU prueba,Caída mCA (pts)
+Solo Sentinel-1,78.92,65.0,68.79,60.45,45.22,35.09,8.35
+Solo Sentinel-2,83.66,73.95,78.68,63.77,52.79,41.65,14.9
+Fusión temprana,84.23,74.97,80.65,64.63,53.63,45.53,16.02
+Fusión tardía,83.93,72.83,81.45,63.34,53.25,43.32,18.11
