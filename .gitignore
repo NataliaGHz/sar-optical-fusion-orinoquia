@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modelos entrenados
+*.pt
+
+# Datos
+data/
+data_2/
+source_data/
+
+# Respaldos y versiones descartadas
+_respaldo_*/
+checkpoints_v1_etiquetas_con_error/
+
+# Carpetas que Hydra crea en cada corrida (con fecha y hora)
+outputs/*/20*/
+outputs_PG/*/20*/
